@@ -1,4 +1,4 @@
-"""Flask extension: the handoff route as a blueprint and ``predoza_game()`` in Jinja templates."""
+"""Flask extension: the handoff route as a blueprint, ``predoza_game()`` and ``predoza_hub()`` in Jinja templates."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def _flask_login_user() -> Optional[Any]:
 
 
 class Predoza:
-    """Adds ``POST /predoza/handoff`` and the ``predoza_game()`` template function to a Flask app.
+    """Adds ``POST /predoza/handoff`` and the ``predoza_game()`` and ``predoza_hub()`` template functions to a Flask app.
 
         predoza = Predoza(app, members=Members())
     """
@@ -72,6 +72,7 @@ class Predoza:
         app.register_blueprint(self.blueprint)
         app.extensions["predoza"] = self
         app.jinja_env.globals["predoza_game"] = self.game
+        app.jinja_env.globals["predoza_hub"] = self.hub
         self._exempt_from_csrf(app)
 
     def host_sign_in(self) -> HostSignIn:
@@ -102,13 +103,35 @@ class Predoza:
         theme: Optional[str] = None,
         **options: Any,
     ) -> Markup:
+        return self._embed("game", game, lang, title, theme, options)
+
+    def hub(
+        self,
+        hub: str,
+        lang: Optional[str] = None,
+        title: Optional[str] = None,
+        theme: Optional[str] = None,
+        **options: Any,
+    ) -> Markup:
+        return self._embed("hub", hub, lang, title, theme, options)
+
+    def _embed(
+        self,
+        kind: str,
+        public_id: str,
+        lang: Optional[str],
+        title: Optional[str],
+        theme: Optional[str],
+        options: dict[str, Any],
+    ) -> Markup:
         css_class = options.pop("class", None) or options.pop("css_class", None)
         if options:
-            raise TypeError(f"predoza_game() got unknown options: {', '.join(sorted(options))}")
+            raise TypeError(f"predoza_{kind}() got unknown options: {', '.join(sorted(options))}")
         snippet = EmbedSnippet(
             url_for("predoza.handoff"), self._url(self.login_url), self._url(self.register_url), self.script_url
         )
-        html = snippet.element(game, lang, title, theme, css_class)
+        element = snippet.hub_element if kind == "hub" else snippet.element
+        html = element(public_id, lang, title, theme, css_class)
         if not g.get(_PRINTED, False):
             setattr(g, _PRINTED, True)
             html += "\n" + snippet.script()

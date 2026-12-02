@@ -21,6 +21,8 @@ member (signed with your site key and sealed so only Predoza can read it), or wi
 - [FastAPI](#fastapi)
 - [Any framework](#any-framework)
 - [Embed the game](#embed-the-game)
+- [Sites](#sites)
+- [Consent](#consent)
 - [Check your setup](#check-your-setup)
 - [Testing](#testing)
 - [Security](#security)
@@ -135,10 +137,11 @@ Embed a game in a template:
 {% load predoza %}
 {% predoza_game "sf_CDSofyqv" %}
 {% predoza_game "sf_another1" title="Weekend predictor" theme="dark" class="my-6" %}
+{% predoza_hub "hb_K3v9QwLm" %}
 ```
 
-The game follows the active language unless you pass `lang`. The script is added once per page when the template
-has `request` in its context (the default `django.template.context_processors.request`).
+`predoza_hub` embeds a hub with the same options. The game follows the active language unless you pass `lang`. The
+script is added once per page when the template has `request` in its context (the default `django.template.context_processors.request`).
 
 Behind a load balancer or proxy, set `SECURE_PROXY_SSL_HEADER` (and `USE_X_FORWARDED_HOST` if the proxy changes the
 host) so the request has your site's real `https` origin. With django-cors-headers, keep this path out of
@@ -167,8 +170,8 @@ predoza = Predoza(app, members=Members(), login_url="/login", register_url="auth
 ```
 
 This adds `POST /predoza/handoff` (endpoint `predoza.handoff`), exempt from Flask-WTF's CSRF check, and the
-`predoza_game()` template function. The member is Flask-Login's `current_user`; without Flask-Login, pass
-`current_user=` a function that returns the logged-in user or `None`.
+`predoza_game()` and `predoza_hub()` template functions. The member is Flask-Login's `current_user`; without
+Flask-Login, pass `current_user=` a function that returns the logged-in user or `None`.
 
 | `Predoza()` argument | Default | Description |
 |---|---|---|
@@ -182,6 +185,7 @@ This adds `POST /predoza/handoff` (endpoint `predoza.handoff`), exempt from Flas
 ```jinja
 {{ predoza_game("sf_CDSofyqv") }}
 {{ predoza_game("sf_another1", lang="pl", title="Weekend predictor", class="my-6") }}
+{{ predoza_hub("hb_K3v9QwLm") }}
 ```
 
 Behind a proxy, wrap the app in `werkzeug.middleware.proxy_fix.ProxyFix` so the request has your site's real
@@ -217,10 +221,11 @@ or `None` (it may be `async`); without it, the user of Starlette's `Authenticati
 The first argument is a `HostSignIn` or a function that makes one on the first request, so the app imports without
 the key.
 
-Templates rendered with `request` in their context get `predoza_game()`:
+Templates rendered with `request` in their context get `predoza_game()` and `predoza_hub()`:
 
 ```jinja
 {{ predoza_game("sf_CDSofyqv", theme="dark") }}
+{{ predoza_hub("hb_K3v9QwLm") }}
 ```
 
 Plain Starlette: `predoza.starlette.handoff_route(...)` returns a `Route` with the same arguments.
@@ -261,17 +266,36 @@ from predoza import EmbedSnippet
 snippet = EmbedSnippet(handoff_url="/predoza/handoff", login_url="/login", register_url="/register")
 
 html = snippet.render("sf_CDSofyqv", lang="pl")
+hub = snippet.render_hub("hb_K3v9QwLm")
 ```
 
-Use one `EmbedSnippet` per page: it adds the game's script once, however many games the page shows.
+Use one `EmbedSnippet` per page: it adds the script once, however many games and hubs the page shows.
+`render_hub()` and `hub_element()` embed a hub (its id starts with `hb_`) and take the same arguments as `render()` and
+`element()`; members sign in to the hub and its games through the same handoff route.
 
 | `render()` argument | Description |
 |---|---|
-| `game` | Required. The game's id from the Predoza client panel. |
+| `game` | Required. The game's id from the Predoza client panel (`hub` for `render_hub()`). |
 | `lang` | Your page's language. The game uses it and hides its own language switcher. |
 | `title` | The game frame's title, for screen readers. |
 | `theme` | `light`, `dark` or `auto`. |
 | `css_class` | Classes for the game's element (`class` in the template helpers). |
+
+## Sites
+
+Games and hubs show only on hosts listed under **Integrations, Sites** in the Predoza client panel, on https and the
+default port. `www.example.com` and `example.com` are different sites. Any other site shows a Predoza notice instead
+of the game.
+
+`http://localhost` and `http://127.0.0.1` can frame games on any port for trying the embed, but without auto sign-in:
+test sign-in and run the doctor on your listed https site.
+
+## Consent
+
+A game inside the frame doesn't ask for consent itself: your site's consent banner and privacy policy must name
+Predoza's analytics and session recording. When a visitor refuses, call `window.Predoza.setConsent(false)` (and
+`window.Predoza.setConsent(true)` if they accept later), or add `data-consent="denied"` to the game's or hub's element
+when the answer is known before the script loads.
 
 ## Check your setup
 

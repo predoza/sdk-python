@@ -51,6 +51,26 @@ def _script_printed(context: template.Context) -> bool:
     return printed
 
 
+def _embed(
+    context: template.Context,
+    kind: str,
+    public_id: str,
+    lang: Optional[str],
+    title: Optional[str],
+    theme: Optional[str],
+    options: dict[str, Any],
+) -> SafeString:
+    css_class = options.pop("class", None) or options.pop("css_class", None)
+    if options:
+        raise template.TemplateSyntaxError(f"predoza_{kind} got unknown options: {', '.join(sorted(options))}")
+    snippet = EmbedSnippet(_handoff_url(), _url(conf.login_url()), _url(conf.register_url()), conf.script_url())
+    element = snippet.hub_element if kind == "hub" else snippet.element
+    html = element(public_id, lang or _active_locale(), title, theme, css_class)
+    if not _script_printed(context):
+        html += "\n" + snippet.script()
+    return mark_safe(html)
+
+
 @register.simple_tag(takes_context=True)
 def predoza_game(
     context: template.Context,
@@ -60,11 +80,16 @@ def predoza_game(
     theme: Optional[str] = None,
     **options: Any,
 ) -> SafeString:
-    css_class = options.pop("class", None) or options.pop("css_class", None)
-    if options:
-        raise template.TemplateSyntaxError(f"predoza_game got unknown options: {', '.join(sorted(options))}")
-    snippet = EmbedSnippet(_handoff_url(), _url(conf.login_url()), _url(conf.register_url()), conf.script_url())
-    html = snippet.element(game, lang or _active_locale(), title, theme, css_class)
-    if not _script_printed(context):
-        html += "\n" + snippet.script()
-    return mark_safe(html)
+    return _embed(context, "game", game, lang, title, theme, options)
+
+
+@register.simple_tag(takes_context=True)
+def predoza_hub(
+    context: template.Context,
+    hub: str,
+    lang: Optional[str] = None,
+    title: Optional[str] = None,
+    theme: Optional[str] = None,
+    **options: Any,
+) -> SafeString:
+    return _embed(context, "hub", hub, lang, title, theme, options)

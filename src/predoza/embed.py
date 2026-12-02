@@ -12,9 +12,9 @@ def _attributes(attributes: dict[str, Optional[str]]) -> str:
 
 
 class EmbedSnippet:
-    """The HTML for a Predoza game on your page: the game's element and embed.js, which loads once per page.
+    """The HTML for a Predoza game or hub on your page: the game's element and embed.js, which loads once per page.
 
-    Use one instance per page render: ``render()`` prints the script with the first game only.
+    Use one instance per page render: ``render()`` and ``render_hub()`` print the script with the first element only.
     """
 
     SCRIPT_URL = SCRIPT_URL
@@ -40,11 +40,17 @@ class EmbedSnippet:
         theme: Optional[str] = None,
         css_class: Optional[str] = None,
     ) -> str:
-        html = self.element(game, lang, title, theme, css_class)
-        if not self.script_printed:
-            self.script_printed = True
-            html += "\n" + self.script()
-        return html
+        return self._with_script(self.element(game, lang, title, theme, css_class))
+
+    def render_hub(
+        self,
+        hub: str,
+        lang: Optional[str] = None,
+        title: Optional[str] = None,
+        theme: Optional[str] = None,
+        css_class: Optional[str] = None,
+    ) -> str:
+        return self._with_script(self.hub_element(hub, lang, title, theme, css_class))
 
     def element(
         self,
@@ -54,9 +60,36 @@ class EmbedSnippet:
         theme: Optional[str] = None,
         css_class: Optional[str] = None,
     ) -> str:
+        return self._element("data-predoza-game", game, lang, title, theme, css_class)
+
+    def hub_element(
+        self,
+        hub: str,
+        lang: Optional[str] = None,
+        title: Optional[str] = None,
+        theme: Optional[str] = None,
+        css_class: Optional[str] = None,
+    ) -> str:
+        return self._element("data-predoza-hub", hub, lang, title, theme, css_class)
+
+    def _with_script(self, html: str) -> str:
+        if not self.script_printed:
+            self.script_printed = True
+            html += "\n" + self.script()
+        return html
+
+    @staticmethod
+    def _element(
+        attribute: str,
+        public_id: str,
+        lang: Optional[str],
+        title: Optional[str],
+        theme: Optional[str],
+        css_class: Optional[str],
+    ) -> str:
         attributes = {
             "class": css_class,
-            "data-predoza-game": game,
+            attribute: public_id,
             "data-lang": lang,
             "data-title": title,
             "data-theme": theme,

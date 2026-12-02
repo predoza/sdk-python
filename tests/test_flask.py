@@ -44,6 +44,10 @@ def make_app(keys: TestKeys, csrf_first: bool = True, **options: Any) -> Flask:
             title="{{ 7 }}",
         )
 
+    @app.get("/hub")
+    def hub() -> str:
+        return render_template_string('{{ predoza_hub("hb_K3v9QwLm", class="my-6") }} {{ predoza_game("sf_CDSofyqv") }}')
+
     app.extensions["predoza_test"] = predoza
     return app
 
@@ -131,3 +135,13 @@ def test_a_missing_site_key_is_explained(monkeypatch: pytest.MonkeyPatch) -> Non
 
     with app.app_context(), pytest.raises(RuntimeError, match="PREDOZA_SITE_KEY"):
         predoza.host_sign_in()
+
+
+def test_the_hub_function_shares_the_page_script_with_games() -> None:
+    app = make_app(TestKeys.create(), current_user=lambda: None)
+
+    html = app.test_client().get("/hub").get_data(as_text=True)
+
+    assert html.count("<script") == 1
+    assert html.startswith('<div class="my-6" data-predoza-hub="hb_K3v9QwLm"></div>\n<script async')
+    assert '<div data-predoza-game="sf_CDSofyqv"></div>' in html

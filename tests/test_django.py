@@ -97,6 +97,14 @@ def test_the_tag_prints_the_script_once_per_page(keys: TestKeys) -> None:
     assert '<div class="my-6" data-predoza-game="sf_another1" data-lang="pl" data-title="{{ 7 }}"></div>' in html
 
 
+def test_the_hub_tag_shares_the_page_script_with_games(keys: TestKeys) -> None:
+    html = Client().get("/hub").content.decode()
+
+    assert html.count("<script") == 1
+    assert html.startswith('<div class="my-6" data-predoza-hub="hb_K3v9QwLm" data-lang="pt_BR"></div>\n<script async')
+    assert '<div data-predoza-game="sf_CDSofyqv" data-lang="pt_BR"></div>' in html
+
+
 def test_the_doctor_command_checks_the_key_with_predoza(keys: TestKeys, monkeypatch: pytest.MonkeyPatch) -> None:
     sent: list[str] = []
 

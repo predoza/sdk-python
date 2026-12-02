@@ -1,4 +1,4 @@
-"""Starlette: the handoff route and ``predoza_game()`` for Jinja2 templates."""
+"""Starlette: the handoff route, and ``predoza_game()`` and ``predoza_hub()`` for Jinja2 templates."""
 
 from __future__ import annotations
 
@@ -86,11 +86,34 @@ def install_templates(
     register_url: Optional[str] = None,
     script_url: str = SCRIPT_URL,
 ) -> None:
-    """Adds ``predoza_game()`` to a Jinja2Templates (or jinja2.Environment) whose renders get ``request``."""
+    """Adds ``predoza_game()`` and ``predoza_hub()`` to a Jinja2Templates (or jinja2.Environment) whose renders get ``request``."""
     from jinja2 import pass_context
     from markupsafe import Markup
 
     environment = getattr(templates, "env", templates)
+
+    def embed(
+        context: Any,
+        kind: str,
+        public_id: str,
+        lang: Optional[str],
+        title: Optional[str],
+        theme: Optional[str],
+        options: dict[str, Any],
+    ) -> Markup:
+        css_class = options.pop("class", None) or options.pop("css_class", None)
+        if options:
+            raise TypeError(f"predoza_{kind}() got unknown options: {', '.join(sorted(options))}")
+        snippet = EmbedSnippet(handoff_url, login_url, register_url, script_url)
+        element = snippet.hub_element if kind == "hub" else snippet.element
+        html = element(public_id, lang, title, theme, css_class)
+        request = context.get("request")
+        state = getattr(request, "state", None)
+        if state is None or not getattr(state, _PRINTED, False):
+            if state is not None:
+                setattr(state, _PRINTED, True)
+            html += "\n" + snippet.script()
+        return Markup(html)
 
     @pass_context
     def predoza_game(
@@ -101,17 +124,18 @@ def install_templates(
         theme: Optional[str] = None,
         **options: Any,
     ) -> Markup:
-        css_class = options.pop("class", None) or options.pop("css_class", None)
-        if options:
-            raise TypeError(f"predoza_game() got unknown options: {', '.join(sorted(options))}")
-        snippet = EmbedSnippet(handoff_url, login_url, register_url, script_url)
-        html = snippet.element(game, lang, title, theme, css_class)
-        request = context.get("request")
-        state = getattr(request, "state", None)
-        if state is None or not getattr(state, _PRINTED, False):
-            if state is not None:
-                setattr(state, _PRINTED, True)
-            html += "\n" + snippet.script()
-        return Markup(html)
+        return embed(context, "game", game, lang, title, theme, options)
+
+    @pass_context
+    def predoza_hub(
+        context: Any,
+        hub: str,
+        lang: Optional[str] = None,
+        title: Optional[str] = None,
+        theme: Optional[str] = None,
+        **options: Any,
+    ) -> Markup:
+        return embed(context, "hub", hub, lang, title, theme, options)
 
     environment.globals["predoza_game"] = predoza_game
+    environment.globals["predoza_hub"] = predoza_hub

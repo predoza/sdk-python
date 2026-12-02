@@ -126,3 +126,20 @@ def test_unknown_template_options_fail_loudly() -> None:
 
     with pytest.raises(TypeError, match="colour"):
         environment.get_template("t").render()
+
+
+def test_templates_embed_a_hub_with_the_same_script(tmp_path: Any) -> None:
+    (tmp_path / "hub.html").write_text('{{ predoza_hub("hb_K3v9QwLm", title="All games") }} {{ predoza_game("sf_CDSofyqv") }}')
+    templates = Jinja2Templates(directory=str(tmp_path))
+    install_templates(templates)
+    app = FastAPI()
+
+    @app.get("/hub", response_class=HTMLResponse)
+    def hub(request: Request) -> Any:
+        return templates.TemplateResponse(request, "hub.html")
+
+    html = TestClient(app).get("/hub").text
+
+    assert html.count("<script") == 1
+    assert html.startswith('<div data-predoza-hub="hb_K3v9QwLm" data-title="All games"></div>\n<script async')
+    assert '<div data-predoza-game="sf_CDSofyqv"></div>' in html

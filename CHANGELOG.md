@@ -14,7 +14,9 @@ First release.
 - Flask extension `predoza.flask.Predoza`: the handoff blueprint (exempt from Flask-WTF CSRF) and `predoza_game()`.
 - FastAPI and Starlette: `predoza.fastapi.handoff_router()`, `predoza.starlette.handoff_route()` and
   `install_templates()`.
-- `EmbedSnippet` for the game's element and embed.js.
+- `EmbedSnippet` for a game's or hub's element and embed.js (`render()`, `element()`, `render_hub()`,
+  `hub_element()`); the script is printed once per page. Hubs in templates: `{% predoza_hub %}` (Django) and
+  `predoza_hub()` (Flask, FastAPI and Starlette).
 - The doctor (`predoza doctor`): site key, page origin, Predoza's check endpoint, clock, handoff route, guard and
   CORS.
 - `predoza.testing`: `TestKeys`, `FakeFrame` and `TicketOpener` to test your handoff route without Predoza.

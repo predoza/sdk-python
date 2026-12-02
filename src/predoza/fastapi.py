@@ -1,4 +1,4 @@
-"""FastAPI: the handoff route as an APIRouter, and ``predoza_game()`` for Jinja2 templates."""
+"""FastAPI: the handoff route as an APIRouter, and ``predoza_game()`` and ``predoza_hub()`` for Jinja2 templates."""
 
 from __future__ import annotations
 
