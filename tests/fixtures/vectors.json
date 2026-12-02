@@ -1,0 +1,479 @@
+{
+    "now": 1763290000,
+    "game": "sf_vectors",
+    "page_origin": "https://www.example.com",
+    "predoza_keys": [
+        {
+            "kid": "vec1",
+            "secret_key": "oAAeJzbMfjfptoZxOtGTwVupzLF_sexB2bXa96YJzeM",
+            "public_key": "zf2pvPi2v0q3aIH-QFe9s5u_MoUtBKdlT1w78pfZqXs"
+        }
+    ],
+    "site_key": {
+        "seed": "wCAQElv0HIpQkB8e_fbexHtzbEM_tI97_Wf5qwgDaGI",
+        "public_key": "P_zIJLaGkjETbIRZWSge9F37_9AQQnzNLrq8RNw6MMY",
+        "key_id": "Iz67eEOLh2mXxtqb",
+        "env_value": "pzsk.vec1.zf2pvPi2v0q3aIH-QFe9s5u_MoUtBKdlT1w78pfZqXs.wCAQElv0HIpQkB8e_fbexHtzbEM_tI97_Wf5qwgDaGI"
+    },
+    "pkce": {
+        "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+        "challenge": "lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg"
+    },
+    "open": [
+        {
+            "name": "valid",
+            "ticket": "v1.vec1.T6E6ZoIlxps7FjT9Mzg_dq4I_05zhB2n7xSbHOpfmQ1Af-3od_oqu2W2yaS_ccLFkOW6QQDDaiQwMXYhFUf0NB6rY25hFnidhXV8fVyzWQz2AeSPCqLi4g2luRZUwe3COBJOCdfFLR5eLd9zPftU3xK7tUL0E8qo-DwoNwnQuxG18nAwC-phMQ6x2pxmL512nGZ1ma2pVbMoNVCvkO8HSkg2RxS6xbo4UkcQqo1QGnhlAFQE9wbWk5S_z4ZQmybnXlhueGbvW1wjV5xJUxpaJAsjWE_2ZGGFwc3xOmKBzkrUBTAx5vjD6W-dV_HYbLuPtNKvxlYCCjQCKz6nfDTVGg3j4djW8ZFXrHRhGqo3-04X3b4kYz2kiPWZbaRMTlFGAjfCTux9GwcPiAHp9Gii1hwFBF8HV_WTxEhbeZhduoeVzYYDwtRIjxeTyIAhFT2tL1zJ0o0SBisHzFmV0B89jfrosT3Mti7cqapGxhU",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": true,
+                "claims": {
+                    "v": 1,
+                    "jti": "1h1GPyAFaPzvIlP_ZfHq3Q",
+                    "sk": "Iz67eEOLh2mXxtqb",
+                    "sub": "48213",
+                    "nickname": "catenaccio",
+                    "locale": "pl",
+                    "email": "cat@example.com",
+                    "challenge": "lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg",
+                    "game": "sf_vectors",
+                    "iat": 1763289995,
+                    "sdk": "php/1.0.0"
+                }
+            }
+        },
+        {
+            "name": "oldest accepted (iat = now - 90)",
+            "ticket": "v1.vec1.fz6L9skG2Sq4YeAZej0OX3TozQ8-goI4AD1N6JRviC2eHNqLoVlLYko23coIz1G78TZPnULvFVp_lT2q372mv2GqSyHNKF8FstmzBA2w3ZH-f7LHh4Wj8YJ79Hlv8DEBBXXtlNlbtqYe5Akx96LLmlvA-CdaC5dJraeloN7NSyqLG2BJ2hVN_R8Fi3sCEZeENWolsPuo__I7f6Er_I_4sYFeOnWpv9BJ7YuvumJUE8WwYFKxDM4UkVW7Y5EN-fQ8ZN0f2hGFm0007pAy4gyW8TjQKlVeFP26io2RC_quubsCjx_fB-cRpbyLAVKyM_GX1WWOx25w3rs87R3PpZnQyHajTDBNsJdSzRp1I22FxaM6dsbcSE-ZW_fRw2so_UEwMT0iIeBekkH8Nz4VReWoj_Er3ftIIYE8jq3K6mN4FlXpUa7Mq2UvilynOEAMUXo8sNwFJLVq1MIVGAbdIL83_21x0AUtgmf4qVBCXFY",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": true,
+                "claims": {
+                    "v": 1,
+                    "jti": "EYlKSvlayWczjKR29JrlRw",
+                    "sk": "Iz67eEOLh2mXxtqb",
+                    "sub": "48213",
+                    "nickname": "catenaccio",
+                    "locale": "pl",
+                    "email": "cat@example.com",
+                    "challenge": "lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg",
+                    "game": "sf_vectors",
+                    "iat": 1763289910,
+                    "sdk": "php/1.0.0"
+                }
+            }
+        },
+        {
+            "name": "earliest accepted (iat = now + 30)",
+            "ticket": "v1.vec1.XLyRctblAEsvNzyms23TP0YJwZqcaSRx1ASpl7OU-H4QzJMcGL1o-gWbQ4zhnQrQyq63tSGmmUx7CtbRLF75Fc6xhLuL8pzv8i-Ilbf4lyuxElhMyuba4uiT06rNuirA_Z54zTdR6Cc-zeN7IGpBZ1h_yw5g4bPfj3IhHOAdkObkKRRCO2szIlsL-H03PQxRm4XE-suIDYQqGjeF2Rn6_3psYcG3a9zcLdO4zdON-7j2E1cpgqHF13voBqoCq7EZGiUZH4N9aPJIupyIhOCZJVOhI9yxVF5M5zehNRdIpFV4OCLHnHVVH1zOLJf0DcFBpYEJ78J7ODTb66kOPnG-TrtUZT5q3XeT2_7M0t6jbVpWVsEete3ncw8sha2BF0VUteQdLKDJ50vQMq7l4QPBvn6U7UNmU79mkWOtzRv4OHJkdKs95uom4Nhe9iV0JGcbMqv9Mvet-tOZ4C8vNz8UPAHNmJ-IRXatn3v0sp4",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": true,
+                "claims": {
+                    "v": 1,
+                    "jti": "TMVBK6NfsLNsc55vIJ3IcA",
+                    "sk": "Iz67eEOLh2mXxtqb",
+                    "sub": "48213",
+                    "nickname": "catenaccio",
+                    "locale": "pl",
+                    "email": "cat@example.com",
+                    "challenge": "lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg",
+                    "game": "sf_vectors",
+                    "iat": 1763290030,
+                    "sdk": "php/1.0.0"
+                }
+            }
+        },
+        {
+            "name": "opaque member id, nulls",
+            "ticket": "v1.vec1.d3bqNLO8HNcXJ3aS6FzIwka_xBrWxgFsuJU2gneF-wsvPDAcY3gml4z61il5Swp15c36SqAShZo1WHv1Jo1X1fFEKlw-YWP0-3ecbOV46pU1cgqscOoMmQI3lK41YUqePrrtEkPHE9bW7dnY52U84dmJVoNkZexz_T2if00aYvJSuv44AUHoCLj3p9DPKw-oRij7lZ3E-7vMwdYBN6seBJ43agLyeoxQMuXhSKBwXj3_VN29Eo2d1vH3c8-aBkZCPLwzSBxaajSFO-D4UvvxBklApKY2Q4q3DWKVOfpa4gqqMdRHWWFJp6893MWu594PgpxuOagTju8uVRtX98GbxZwXSWhTWgfjvx4OlOnAXshK1ueg7448DXsPJt1MVQgfvElCGeEVOQfY-NwRxFUqru4PaQ5SbboFjMxAz-nkwSUZbJHqpGkV6wXC__xrhw68_Tfc1d-b1dSTddYgTvHvPsNpOqlFxu1xi-arY4U",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": true,
+                "claims": {
+                    "v": 1,
+                    "jti": "W3hAKwOQUGwZH1IzcYW6Cg",
+                    "sk": "Iz67eEOLh2mXxtqb",
+                    "sub": "01JD3QW7T0XGZ8F5N2K4M6P9RA",
+                    "nickname": null,
+                    "locale": null,
+                    "email": null,
+                    "challenge": "lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg",
+                    "game": "sf_vectors",
+                    "iat": 1763289995,
+                    "sdk": "php/1.0.0"
+                }
+            }
+        },
+        {
+            "name": "expired (iat = now - 91)",
+            "ticket": "v1.vec1.XtRl4ehCeCOHrppTkkMVtEcXO7RBvDgR1jwW2Hw0MhTryub1fcBhzVR9Xn1U6pv96f4ry6M0Myd_TTdmozBL22qNBmUtiWP1wSe4FVJFGv7oDrX1t0pz4GFsVjTTpi_09eHyZPlAMesZV_1EJEyFhQq7h64z9s3wi1lWtSz8md8cnJ2oM2X_tK96xY8BuS6VOOxokRq9qltHIOiFnBqkn2jB-bfMUtnf5quwFthYWtBl5Momkm0lHAdbDrPq4dn66Xx_QcHnZqrmHZ6aV5qROOJn-o8_OeaKZMU4hr76KJrdCTw-HvalfoomSIf8vcyfPJC3jOJbGg5hWvmSJ2bDSwI79eZzwKv7yxCuzDEG9e56hLsX5XnG4VCvM9BuHyXPg73MU1yV-mJDGKCJ4XNRpF-80Ua7VkhfAT3iqbNp8tM3_xzIw3QUQXpRXTs15i3GQhrRszxQqhbEjNoP34N5wj3caDDk6viQ9Qn5d2Y",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "expired"
+            }
+        },
+        {
+            "name": "not yet valid (iat = now + 31)",
+            "ticket": "v1.vec1.jRCOQnHPnsZzkeaeUqwSFpmdC6xOpQ3U-CUkzjpH5kCA3EaXbV3OTBqI_QVxcrX7qLH408lKcRl02IlR11yA-R_j0yhGP1XEUwAWKP9bmrbPX5VscOEr8zFwWspNPAjrXtYC7pEVP37g0SFk8NXEQuWZYL2cmBcO-NeNQU5KPngygIlLa-kge4fmH1HfXxTY9Yumtt39D8YmhkAvVkPyZZ8bj-jLFaUdpSzOq741t85QJb-1G0n9S0LVQmY-a-RJ6PLd-6KFGyY7kB05w0t-SslwmeCiVT-tHhrSuc9A5i5-1FCbC6-xg14U8iZAzuFTp0Nr8HHBCtdwyYbmt0PY0x46Dni8Z-FWe3MJ_2NEJ5fVUGavYTn1HRS5tcfIegte8aQIhOCtLuNtD9AzulyyAMAQ5BgPJaSAku_Tc7Tlcm8q15Fznq4nqMzgKQh81nKm8Rzz2Oqt8HjylIrgNvWmOODy9o3OnTjkZIDXa3I",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "not_yet_valid"
+            }
+        },
+        {
+            "name": "another game",
+            "ticket": "v1.vec1.5BYrZCE3_htRZA2LNTNKQf1crLkmVN4uuEj_QCDUqjq2xYX8ElmwlZmPmF3ATWIMwnYbVu8eLCxp4sge1bwl73zflS0XE59nztJ4GY5rqA7U-zsDPgoZCkZuEYQImY9ZP3rGyzCRCl9kAwIVdSC7MXEdFUw7aZcSBVycXl5G9ziCkdrbAjHvBV2zf5bNb8q7Y0h498hWXhUXrfp8ofSBx_kOa7Nxe_fHxY2WyMkj0PEd1MdH0fc4lHBEtQqUiVX18VG3rDFoJYJdM8uqW1G8KQWzLgiOITkaXTxFS5YfBrO8VkpWThLshANZ7j9ke6VF0l0DUWOxFCf4fbfRIraD0Zylzlq1GiXNDzjWBvooWIiQ2ICubGgLDRyoj6pCVUauKct97AZJjpNhbK_W-kJ7SoauiVCNYbCNCl8ORY4J7nYlbopurKFX_JKRcyohAAhzE4LSM0_NMuoM1UIDgkyuHHHoTA6v3Wevcmv0hpc",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "wrong_game"
+            }
+        },
+        {
+            "name": "another verifier",
+            "ticket": "v1.vec1.T6E6ZoIlxps7FjT9Mzg_dq4I_05zhB2n7xSbHOpfmQ1Af-3od_oqu2W2yaS_ccLFkOW6QQDDaiQwMXYhFUf0NB6rY25hFnidhXV8fVyzWQz2AeSPCqLi4g2luRZUwe3COBJOCdfFLR5eLd9zPftU3xK7tUL0E8qo-DwoNwnQuxG18nAwC-phMQ6x2pxmL512nGZ1ma2pVbMoNVCvkO8HSkg2RxS6xbo4UkcQqo1QGnhlAFQE9wbWk5S_z4ZQmybnXlhueGbvW1wjV5xJUxpaJAsjWE_2ZGGFwc3xOmKBzkrUBTAx5vjD6W-dV_HYbLuPtNKvxlYCCjQCKz6nfDTVGg3j4djW8ZFXrHRhGqo3-04X3b4kYz2kiPWZbaRMTlFGAjfCTux9GwcPiAHp9Gii1hwFBF8HV_WTxEhbeZhduoeVzYYDwtRIjxeTyIAhFT2tL1zJ0o0SBisHzFmV0B89jfrosT3Mti7cqapGxhU",
+            "verifier": "9C3gdLE9NSR6pZ8MpO_MO2T8ax6mOjuLvwRBvG-m840",
+            "expect": {
+                "ok": false,
+                "reason": "verifier_mismatch"
+            }
+        },
+        {
+            "name": "unknown Predoza key id",
+            "ticket": "v1.gone.KvHDhF0kfWkSdkyIBvBk3n2qytlgxFK0U1UfzeVKildsNgGgW9O7ZRd445A2TD6yjh1kF6LyMIVl_clWkT4x5Bu5r2lJc5lEY7lQmNpM_bOBTmM6FOonr2P4khg-iujT71FEEVrHz8YinpnUo8PiRcHLJPLNsB_NXkfMenxaBzu2Wcbln8M3u5g_SbBWWFjWPCH-GXFWlUqm6bTv7kGUH36z9wklLIZuOetuVKPW3UUnZ-0lO_ZmmR-Dl6EW89R8wueXUYbE7O8FeiSBiXZ66037dzrzFPDD-e9l0PvnmH45hqDgoh3BET4C3O0YFxp91Y67Hy3wDslTEPZoJz3GIu1V3hdubSpCae3UQOIz0TzaUZ2RypF0q_-7FtbyXveBVxe86n1azOM7JMqsmxXd5dzitX2PPgeJJwxhr-n5vNU6tYaS7Kqc2IgIc1qa5aNb0A0uUlC3_zv4g7_YH76ffYbIcmjRuAmBFqZkmkQ",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "unknown_predoza_key"
+            }
+        },
+        {
+            "name": "sealed to another key",
+            "ticket": "v1.vec1.L_B1ZojGM5yhA92igxnO6MQMpg08K7pKbHl2JBvmJhmt1badqOGPl1j1CNuY2brDbqSE2UMAZhZNRQZfb9sr0ZI3drHi5s1BoBwfmwvA7IxoYspW118N2TFapNBKExWy-wfS24pV_gR1vdStKkVZCZW-X8dOvx2qSTbMkhoQa-BvnT8sTRrkUJjccCLz4Ri9eGvv9ftPZDLeLcIPVFFZbeSQw7JDd4yqyvYNaREdmyMV-rk7nP-11zfC0FQ7N-18ByaJZ9Au2hzHrSFEmP6vGSMDEgkinq2vhSw4rgrb8K9CRG90VZE9a79PFQnhXoJoLD2d9-q_V0Yna1Yewfm0wGimnRSEJhCs8Hy_vjkaFN76pjWNhFNRVDYIOoVge5qma67OydCsC63BXMSEqy5m2VKkc5dnlIkYKQAHantQApKM2ufHuNOUBfr9kZLolL6tPRbOe5bIweaqTjO-pYaR4Xpk7VfJ1Gan076-028",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "not_for_predoza"
+            }
+        },
+        {
+            "name": "one character changed",
+            "ticket": "v1.vec1.PTpzpXjlguAj672d_22ADqpFTh7eeErOmdITeULP-15Y765Aawy6TlJtutO8QpOd6u_i_xhEgAUYw9B8zi7eQF6mG16bUXPL7HvE1szLJvhpSMBxstcGPV_hVE4Kg-9--utsmUu0ehCb-OKh2fCym9UvUn68l0r_DK-diokPoUVRO1IMs2IvM4zYXtECvawRsFK1Rp-fvMRZxnK5dWVvPv2rVerd9-8chdvCdmhW34RGfroAyS_28gkTcXdWq1Q4n_Ic6DKDM6oI-GfnpOoEgw-GPttpb70AmO4lSTrn86Z8KU6NvDTWjB1hC9LQPBv6yLDCMDKXBSa3oOweYyf_wY9yOKf9469GAFKcaflLWnM7sXZLUCl4Tsq8KMprv2wUrdchVHT4iGEMSTJvint6tTKDa_vRHUZaGvgQDV_vRtsL0gMftSjrGGoqfgiOwbgvvT10akV39UVHEx7ROizJXK1ASGHKfSkW_OUu2Ro",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "not_for_predoza"
+            }
+        },
+        {
+            "name": "signed by another key, naming the site key",
+            "ticket": "v1.vec1.GbWg6737FNn7THKi0Y0u7OLBgB3xzcGZbIRl2c5lWwxcpxN6VUM81VHVpTTzE2O7D216RXqg6eZ90Q1RsUMAVJgLQQV6rIESs5m73-UwET73mVhiwD6LC_qJtwMsG4KOCGWiC_Osn6B6M8-OwhFefBo0mHvr1ps7VvmV7Clgx_5FkADxVklnpN5oA-z8ZcYBNEpSNEqln80J5D85SV-Q9HPfplMxmNxDagb-3X9Fh49G88kTaXB-9NMGkEDGjPOE8KoEgCj5zXHQ7ec2S-U0xkcTWlEGBOAqlpkYoOclJU2j1nWiM3VhLsgj_ngOFjWgMb1QB2vHcRZpOv00SHTF2s8KdDmhDM02fuOV8IHjWvEFTIEZQBPYCj9Y9YdruIwJ6U4RxfVTlJnZFzZi66rpN2-sEoATMJUgW3W6vz2AdJQ2AztOXBniiLYx8KcMkoUSoOB_pVPiMhGh_uT8bG-nx47ojMmPqh8Ts7fQloQ",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "bad_signature"
+            }
+        },
+        {
+            "name": "signed by a key Predoza does not know",
+            "ticket": "v1.vec1.IH5hKFNCqM_cUoVDVFr4WqpoEnxTGvCCstEV265w6BgcF9Fv9yC_ull9sZzPlV6dS-BjHuyKuqmru83zWkfOu3fPI72Rc2QHkCj4EGvDS3YVMxOXnKQyOHaxtfVfVTwyoJe3o7kxItmqc-onHUHXpn5oQdpLzRSo2CzZqD6i9WSxVxs3i1pJi4lkGKwQctw3A1gdXn2VIOWMxdRU1Y1nvNIP2tCuXru8Zddu5iVUQ0t5RLnxv22vOzxxf6KOHrJsP3bZC1e2hPGy6DlxnFr7_VOdAzIRmvrmzC9q3kkq1QYlseTZIbq_B_XdWHXyHH_W5AAWtERu-MrmH_nAJl1-1MuE8oQnOzPClVaVrKw57nB8ZYtLO-vybv09B_FJel3WWCJX0yNdIgINsxP4Gd1EhdT3VNTgk27FMRX_h-z-UI_I2c_yKgep_3_c3JuRzc8pejVkh01CZPJJMAftlWyUgFxqZw2bnnviLGjhlMw",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "unknown_site_key"
+            }
+        },
+        {
+            "name": "claims of another version",
+            "ticket": "v1.vec1.9xvAl-3Fue8EneoR5U-7PoHu9zbnydv4h2EgYH2g0nOdp-zvBL6ujhqX0koDTK_QokRQ8YSRPm1KSRsZESqLISZugMxDUzEhkm2fVfTmovtQehcJvAKlsFihzZybyXByYU3DYRFxWEjtXIc6rWqwLPeQcj9DztKMRFSBHtOgT3WYpGUT4rq1AG8BJbJv_e10KTvTkw7sBhoYYUJO4W9_Hu-y7sFdzfWOqq_LD-Coxm2oEuNC5Mx8Z4YrZdyKVDfQ7iCq9vQFeyr1htrIsh2TpkXWLPa2PgfYDgJWdh-BBmsz0E8RBgA_xnPtsWTkMqE0aL2Otcnc_7-mfBQ-1NMr33XsRG2AYWzh3ETFRSse3enbHX1zz1E1FHnwdDTmo4UGWLIBeAA3TcRXTyR974EonlmwpPbeI8kdvSUpm826pKoY6qjLS5E1bVNMf2ZSTnJskakg2-_HhWG8iLvGkkBvIgk9w5KCrOx422hBOZc",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "malformed"
+            }
+        },
+        {
+            "name": "member id with a colon",
+            "ticket": "v1.vec1.eWeQzWZY77eaUbiinTMBmLxGCwxywn6Rerg_tJ_HtUuQx6tdiXnhLnCUNOubYYPf9_A76gvJLwXRev34IFFc5hHc3YnZXlY5pBtao2QC0HGCnl_uVaN-UMvOeUz4MwU86LllB5q4FWI2zbg5AM3BE6-bthgYg4FvZmk1udhpATJsLIM830FM6L2_WfjIiX885X6vsZPRCsCuQnlONcGCJQID6XaS_LAYl5MRxQGzTPFdcplBioDUPxIVR9Rj96HzwBJJYHTkkUeOjqwgKPmeNB_5aPVnIr0_lpb2xgPDq0In2Q3flQap3lebc8K3GfwA3B5WoeywklUEiLdSOyvHjJ2DSCcVtA1xaOu8soKpdoYR8Rb5l9j-ta8qXQaNahrcPcOiZp-yxd6MJhRLGm1_Drql8EAp7OSZo6tNw8UTGzLQpo9QRQdSdQGaAFAXpUqoK4TWhz70z5BpgxWHKZd-FBl1tXLtX6H5wi3Qjrne0xrP7qWCbU6rJYgYMwtE",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "malformed"
+            }
+        },
+        {
+            "name": "not a ticket of this version",
+            "ticket": "v9.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "malformed"
+            }
+        },
+        {
+            "name": "a check ticket used to sign in",
+            "ticket": "v1.vec1.NHKRcBNVDfmdasnqI1-Cb9GdYRAZgxQ2doa01DpFYA4ukJvTCZmhaeqnYmKqe1Byenb4F_1SQ5L052zRTnXfWvlr61LGywk3-t7H34-Z7qIEwzXGVpj9I5jcY6_LObq-3hYIjkTY9i8hhc3ymeZO0i9cLLWw3d3cdMxnFZ8ii5e1SH5H5hEeu1tbmZG0mR-y06Wo8qeGaZvxKalX0Us3TB-p8vW8i0eE96_vbcdPUs6Insq39d7qQ_Jg-fkCDiU3scRBhWRjtAYzzusbhvDbKhVvgP2hyB5AtTPC2lZy",
+            "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+            "expect": {
+                "ok": false,
+                "reason": "malformed"
+            }
+        }
+    ],
+    "check": [
+        {
+            "name": "valid check",
+            "ticket": "v1.vec1.619vmxq6_NUFxlW4MIfMi1G8QKp9teLfgYoqztyRJWSrqPJpX-onEp6gAamODR3IiNtNC9qLclhiPV3DR88T-sXqt3UZV9DGwEtGpT4I-U5T3SChGulcUsqdP1fyWUEYyUUjRHbXhHpH13lJv0MtgLqSH-5GJBaoJK21fGwaD6BJ2ZkKylxTN-gWp-K2vhrqgLxQsadIFfUdKPYmtM6phn8RP8KTOyPmGx33pIOpurwAK2pzRwht6xY5va9HpqMBz6TJTqq2Bf5Q9-uTfmFoawdIKyoNYSlgdBvXH4Oe",
+            "expect": {
+                "ok": true,
+                "site_key": "Iz67eEOLh2mXxtqb"
+            }
+        },
+        {
+            "name": "expired check",
+            "ticket": "v1.vec1._Df45TKLIli3HAWyayxtLjir_6DqK5R-aD-RUIKqtSpQbnDSv8HNtIJjw5FlQd7y2mt89aZhOSdJXvH6boiw6l1-DXSt4junL7D48KDoOfDb--HK6CNhKxNAqgv243jWyDxlFB61uT5fP9TPPZaA_9UmxwWMH6u9LNSOZ-cRp4m8uYI6xjP686r7oXOiKmzpl5gEf_pedmP-N46bR8ve1BMRTCiA7zxHkiL05alBr4sJID4JEtiN3pqbuMy3_AzIAdfbbuX-beoC_xhJnRui-1wlV5AQVfU-mtLbQMUA",
+            "expect": {
+                "ok": false,
+                "reason": "expired"
+            }
+        },
+        {
+            "name": "a sign-in ticket sent to check",
+            "ticket": "v1.vec1.aR1EqWLWAAAxwjQy6r8yQilccsH8XMWSvhn_UXjbJiqj2na9pMus5-OD60KcruKuH2RUdu2imtCwZhQCUlqX3YGvFbhgGRRR2qQ4Kgcu4MpdWKv76agg1UDLOoIrGe5sg7yhIlZCBOV5zL1g2jA2AGvZ6Gexn0vF9Z7sBqLmy835qd_rNwsKBlDSles7FJaIvXhsmWedbsaT9bKfGZzTgAbjzJ3Dghi74QVYDiPw3aCcK6HzKMcT3r3LcSkHufWBIEwX9fN9dkflzLkzYQZ-1doSOpQRPG3MSmI5sGNmiAQwooZCgba6ta-3hSwIO-AuG7GrCWmuwonq0GI75C7S1hElO3j4i_N9OoO2XsKdO_qj56c9_ZWFjZq5_IBRbGyjmkCYoecRoG8Mp8QdZ9XV_VDhazUl7GJjGxtlQ21zsx1TUtn3t1jB0eMSu49a5LX7uT3Why0brwUHG0VKwWpcWsliRvQnq8zZ25lDWOw",
+            "expect": {
+                "ok": false,
+                "reason": "malformed"
+            }
+        }
+    ],
+    "replay": {
+        "ticket": "v1.vec1.T6E6ZoIlxps7FjT9Mzg_dq4I_05zhB2n7xSbHOpfmQ1Af-3od_oqu2W2yaS_ccLFkOW6QQDDaiQwMXYhFUf0NB6rY25hFnidhXV8fVyzWQz2AeSPCqLi4g2luRZUwe3COBJOCdfFLR5eLd9zPftU3xK7tUL0E8qo-DwoNwnQuxG18nAwC-phMQ6x2pxmL512nGZ1ma2pVbMoNVCvkO8HSkg2RxS6xbo4UkcQqo1QGnhlAFQE9wbWk5S_z4ZQmybnXlhueGbvW1wjV5xJUxpaJAsjWE_2ZGGFwc3xOmKBzkrUBTAx5vjD6W-dV_HYbLuPtNKvxlYCCjQCKz6nfDTVGg3j4djW8ZFXrHRhGqo3-04X3b4kYz2kiPWZbaRMTlFGAjfCTux9GwcPiAHp9Gii1hwFBF8HV_WTxEhbeZhduoeVzYYDwtRIjxeTyIAhFT2tL1zJ0o0SBisHzFmV0B89jfrosT3Mti7cqapGxhU",
+        "verifier": "99Xbt3unMwYwxKyRU3obzBSFMYeDSHRz_Dp2bqCM7BU",
+        "expect": [
+            "ok",
+            "replayed"
+        ]
+    },
+    "handoff": [
+        {
+            "name": "member",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 200
+        },
+        {
+            "name": "guest",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": false,
+            "expect_status": 204
+        },
+        {
+            "name": "no Sec-Fetch-Site (older browser)",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 200
+        },
+        {
+            "name": "GET",
+            "method": "GET",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "",
+            "member": true,
+            "expect_status": 405
+        },
+        {
+            "name": "no handoff header",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "handoff header not 1",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "true"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "no Origin",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "another site",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://evil.example.net",
+                "Sec-Fetch-Site": "cross-site",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "a sibling subdomain",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://games.example.com",
+                "Sec-Fetch-Site": "same-site",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "same Origin but same-site fetch",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-site",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "http page origin",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "http://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 403
+        },
+        {
+            "name": "form body",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "challenge=lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg&game=sf_vectors",
+            "member": true,
+            "expect_status": 415
+        },
+        {
+            "name": "JSON with charset",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json; charset=utf-8",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 200
+        },
+        {
+            "name": "broken JSON",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":",
+            "member": true,
+            "expect_status": 400
+        },
+        {
+            "name": "short challenge",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"ZzvUi_lUAuHo_aj5YR-fct2LhNrHqD7zJav2j6V238\",\"game\":\"sf_vectors\"}",
+            "member": true,
+            "expect_status": 400
+        },
+        {
+            "name": "game with a slash",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "{\"challenge\":\"lHp8QJgqXSI3_GHIPDZoz5OuTN8rh_hwCFdWR7GuVCg\",\"game\":\"sf\\/x\"}",
+            "member": true,
+            "expect_status": 400
+        },
+        {
+            "name": "malformed body from a guest",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "Origin": "https://www.example.com",
+                "Sec-Fetch-Site": "same-origin",
+                "X-Predoza-Handoff": "1"
+            },
+            "body": "[]",
+            "member": false,
+            "expect_status": 400
+        }
+    ]
+}
