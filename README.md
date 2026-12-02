@@ -375,6 +375,12 @@ Report security problems to [dev@predoza.com](mailto:dev@predoza.com).
 - [PyNaCl](https://pypi.org/project/PyNaCl/) (installed with the package).
 - Django 4.2 or later, Flask 2.3 or later, or FastAPI 0.100 or later for the framework helpers.
 
+## Releasing
+
+Set the version in `src/predoza/_version.py`, add the CHANGELOG entry, then push a tag with the same version
+(`git tag v1.2.3 && git push origin v1.2.3`). The Release workflow tests, builds and publishes it to PyPI through
+trusted publishing.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
